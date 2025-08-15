@@ -4,20 +4,19 @@ import bcrypt from "bcryptjs";
 
 export const register = async (req, res) => {
   try {
-    const { username, email, password, avatar } = req.body;
-
-    const existe = await Usuario.findOne({ where: { email } });
+    const { emailUser, passwordUser, repeatPassword, username } = req.body;
+    console.log("Req body: ", req.body)
+    const existe = await Usuario.findOne({ where: { email: emailUser } });
     if (existe)
       return res
         .status(400)
         .json({ error: "Un usuario con ese email ya existe." });
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(passwordUser, 10);
     const nuevoUser = await Usuario.create({
       username,
-      email,
+      email: emailUser,
       password: hashedPassword,
-      avatar,
     });
 
     res.status(201).json({ message: "Usuario registrado", id: nuevoUser.id });
