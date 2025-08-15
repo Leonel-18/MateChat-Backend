@@ -1,12 +1,18 @@
 import { Router } from "express";
-import { refrescarToken } from "../controllers/auth.controller.js";
-import { login, register } from "../controllers/users.controller.js";
-import { verificarToken } from "../middlewares/auth.middlware.js";
+import {
+  register,
+  login,
+  logout,
+  refresh,
+  profile,
+} from "../controllers/auth.controller.js";
 
 const router = Router();
 
-router.post("/login", login)
-router.post("/register", register)
-router.post("/refresh-token", verificarToken, refrescarToken);
+router.post("/register", register);
+router.post("/login", login);
+router.post("/logout", logout);
+router.post("/refresh", refresh);
+router.get("/profile", profile);
 
 export default router;
