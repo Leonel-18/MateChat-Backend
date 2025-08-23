@@ -57,21 +57,21 @@ export const login = async (req, res) => {
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production", // en prod solo HTTPS
-      sameSite: "strict",
-      maxAge: 1000 * 60 * 60 * 2, // 2h
+      sameSite: "none",
+      maxAge: 2 * 60 * 60 * 1000, // 2h
     });
 
     res.cookie("refreshToken", refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      maxAge: 1000 * 60 * 60 * 24 * 7, // 7 días
+      sameSite: "none",
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 días
     });
 
     res.json({
       user: {
         id: usuario.id,
-        username: usuario.username,
+        nombre: usuario.username,
         email: usuario.email,
       },
     });
@@ -125,8 +125,8 @@ export const refresh = async (req, res) => {
     res.cookie("accessToken", newAccessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      maxAge: 1000 * 60 * 60 * 2, // 2h
+      sameSite: "none",
+      maxAge: 2 * 60 * 60 * 1000, // 2h
     });
 
     return res.json({ message: "Token renovado" });
